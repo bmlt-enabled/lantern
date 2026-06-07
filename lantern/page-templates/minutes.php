@@ -32,13 +32,7 @@ get_header(); ?>
             <div class="lantern-notice">
                 <h2><?php esc_html_e( 'BMLT Minutes plugin is not active', 'lantern' ); ?></h2>
                 <p>
-                    <?php
-                    printf(
-                        /* translators: %s: link to the BMLT Minutes plugin */
-                        wp_kses( __( 'Install %s to publish committee meeting minutes here.', 'lantern' ), array( 'a' => array( 'href' => array(), 'rel' => array(), 'target' => array() ) ) ),
-                        '<a href="https://wordpress.org/plugins/bmlt-minutes/" rel="noopener" target="_blank">BMLT Minutes</a>'
-                    );
-                    ?>
+                    <?php esc_html_e( 'Install and activate the BMLT Minutes plugin from your dashboard under Plugins → Add New to publish committee meeting minutes here.', 'lantern' ); ?>
                 </p>
             </div>
         <?php endif; ?>

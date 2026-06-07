@@ -28,8 +28,6 @@ The repository root contains dev infrastructure (Dockerfile, docker-compose.yml,
 │   │   ├── helpline.php
 │   │   ├── for-public.php
 │   │   ├── for-members.php     → BMLT-Workflow (defensive try/catch around shortcode)
-│   │   ├── for-professionals.php  curated NA literature for professionals; thumbnails vendored under assets/img/professionals/
-│   │   ├── literature.php      Booklets / IPs / Group Readings accordions + e-book retailers; cover images hot-linked from na.org CDN
 │   │   └── wide.php
 │   ├── inc/
 │   │   ├── customizer.php      all Customize → … panels
@@ -38,7 +36,6 @@ The repository root contains dev infrastructure (Dockerfile, docker-compose.yml,
 │   ├── assets/
 │   │   ├── css/plugins.css     overrides for crumb / crouton / mayo / fetch-meditation / nacc / bmlt-workflow / bread / GF / WPForms
 │   │   ├── css/editor.css      block editor styles (matches front-end)
-│   │   ├── img/professionals/  vendored thumbnails for the For Professionals template (~185 KB total)
 │   │   └── js/theme.js         mobile nav toggle, IO reveals, hero parallax
 │   └── readme.txt              WP.org-style readme — keep in sync with style.css header
 ├── Dockerfile                  WordPress beta + PHP 8.3 + xdebug

@@ -5,7 +5,7 @@ Tags: block-styles, custom-colors, custom-logo, custom-menu, editor-style, featu
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,13 @@ Yes. All user-facing strings use the `lantern` text domain. Drop a `.mo` file in
 
 See [CHANGELOG.md](https://github.com/bmlt-enabled/bmlt-wp-theme/blob/main/CHANGELOG.md) for the full version history.
 
+= 1.0.3 =
+* Accessibility: the mobile menu now traps keyboard focus while open — Tab/Shift+Tab cycle between the toggle (which acts as the close button) and the menu items, and Escape closes the menu and returns focus to the toggle.
+* The front page now honors the Settings → Reading "Your homepage displays" option: when set to "Your latest posts", the blog index is shown instead of the editorial homepage.
+* The excerpt length and "read more" filters now leave the admin (block editor) output untouched.
+* Editor fonts are loaded through the editor-style API instead of an @import inside editor.css.
+* The Meeting Finder and Minutes "plugin not active" notices no longer link out to install plugins from the public page; they point admins to the dashboard instead.
+
 = 1.0.2 =
 * New Minutes page template — integrates the BMLT Minutes plugin's [minutes] shortcode behind a defensive check, with the output restyled to the Lantern palette.
 * Replaced the "At a glance" hero aside (cost/requirement stats card) with a single larger pull-quote.
@@ -101,8 +108,6 @@ See [CHANGELOG.md](https://github.com/bmlt-enabled/bmlt-wp-theme/blob/main/CHANG
 * Worldwide-stats values on the about band, the three "Today" side cards, and the full pathways section (eyebrow + heading + all three cards' title/description/link label) are all Customizer-backed with click-to-edit pencils.
 * New optional "About us" block on the homepage (heading + body, basic HTML allowed) — hidden until you fill it in.
 * New "Contact email" field in the Helpline section, rendered in the footer and homepage strip with an "Email us:" label.
-* New Literature page template — collapsible Booklets / Pamphlets / Group Readings accordions plus an E-Literature retailer grid (Apple Books, Amazon Kindle, Google Play, Barnes & Noble) and gift-link list.
-* New For Professionals page template — NA's cooperation intro paragraph followed by ten professionally-targeted pamphlets (Membership Survey, A Resource in Your Community, etc.) as image-left / text-right cards. Thumbnails are vendored locally; PDFs link to na.org.
 * Pathways default heading changed from "Three doors, one fellowship." to "Three ways to take part." and the worldwide weekly-meetings figure updated from 76,000+ to 79,000+.
 * Copy cleanup: dropped "hybrid" from four places (people search in-person vs. online) and dropped "dances" from the Events side-card descriptor.
 * Removed the unused `weekly_meeting_count` and `area_count` Service Body fields.

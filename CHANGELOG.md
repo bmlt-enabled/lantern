@@ -11,6 +11,30 @@ release workflow will take care of the rest.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-06-07
+
+Theme Review Team compliance fixes ahead of resubmission (ticket #272893).
+
+### Accessibility
+- The mobile navigation now behaves as an accessible modal: keyboard focus is
+  trapped between the toggle (which doubles as the close button) and the menu
+  items, `Tab`/`Shift+Tab` cycle within the menu, and `Escape` closes it and
+  restores focus to the toggle.
+
+### Fixed
+- `front-page.php` now respects the Settings → Reading "Your homepage displays"
+  option — when set to *Your latest posts*, it delegates to the blog index
+  (`index.php`) instead of forcing the editorial homepage.
+- `lantern_excerpt_length()` and `lantern_excerpt_more()` now short-circuit with
+  `if ( is_admin() )` so the block editor's excerpt output is left untouched.
+
+### Changed
+- Editor fonts are now enqueued through `add_editor_style()` rather than an
+  `@import` inside `assets/css/editor.css`.
+- The Meeting Finder and Minutes "plugin not active" notices no longer render
+  public-facing links to install plugins; they direct site admins to the
+  dashboard instead.
+
 ## [1.0.2] - 2026-05-25
 
 ### Added
@@ -36,33 +60,6 @@ release workflow will take care of the rest.
   helper), rendered in the footer and the homepage helpline strip with an
   "Email us:" label. The homepage strip now shows whenever the helpline
   OR the email is set.
-- **For Professionals page template** (`Template Name: For Professionals`)
-  built from the alnwfl / mvana service-body precedent. Opens with NA's
-  standard cooperation intro paragraph, then lists ten professional-
-  facing pamphlets (Membership Survey, A Resource in Your Community,
-  Information about NA, For Those in Treatment, By Young Addicts, An
-  Introduction to NA Meetings, NA Groups and Medication, In Times of
-  Illness, NA & Persons Receiving MAT, Mental Health in Recovery) as
-  image-left / text-right cards. Each card links directly to the
-  current `na.org` PDF. Thumbnails (~20KB each) are vendored under
-  `assets/img/professionals/` so the page is self-contained. The intro
-  paragraph can be replaced per-site by writing content in the page
-  body (block editor); the canned default kicks in when the page is
-  empty.
-- **Literature page template** (`Template Name: Literature`) modeled on
-  the south-coastal-NA layout: a "Recovery Literature" group with
-  collapsible Booklets / Informational Pamphlets / Group Readings
-  accordions (built on native `<details>`) showing each title's cover
-  image, followed by an "E-Literature" retailer grid (Apple Books, Amazon
-  Kindle, Google Play, Barnes & Noble), a "How to gift books" link list,
-  and an NA World Services disclaimer. All 40 titles are pre-wired with
-  their canonical `na.org/e-lit/...` reading-page URLs and the matching
-  cover thumbnails hot-linked from NA's CDN (no images bundled with the
-  theme). The four retailer cards ship with inline `currentColor` SVG
-  marks (Apple, Amazon, Google Play, Barnes & Noble) that tint on hover.
-  Lists are hard-coded arrays at the top of the template so service
-  bodies can edit titles, URLs, or cover image paths without a Customizer
-  round-trip.
 
 ### Changed
 - Fetch Meditation tabs + accordion now blend with the parchment

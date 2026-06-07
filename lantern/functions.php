@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'LANTERN_VERSION', '1.0.2' );
+define( 'LANTERN_VERSION', '1.0.3' );
 define( 'LANTERN_DIR', trailingslashit( get_template_directory() ) );
 define( 'LANTERN_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -49,7 +49,12 @@ function lantern_setup() {
         'utility'  => __( 'Utility (top right)', 'lantern' ),
     ) );
 
-    add_editor_style( 'assets/css/editor.css' );
+    // Editor styles. Load the brand fonts through the editor-style API rather
+    // than an @import inside editor.css.
+    add_editor_style( array(
+        'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,30..100,0..1;1,9..144,300..900,30..100,0..1&family=Instrument+Sans:wght@400..700&display=swap',
+        'assets/css/editor.css',
+    ) );
 
     // Featured image sizes.
     add_image_size( 'lantern-card', 800, 600, true );
@@ -138,10 +143,20 @@ add_filter( 'body_class', 'lantern_body_classes' );
 /**
  * Excerpt length & more.
  */
-function lantern_excerpt_length() { return 26; }
+function lantern_excerpt_length( $length ) {
+    if ( is_admin() ) {
+        return $length;
+    }
+    return 26;
+}
 add_filter( 'excerpt_length', 'lantern_excerpt_length', 999 );
 
-function lantern_excerpt_more() { return '…'; }
+function lantern_excerpt_more( $more ) {
+    if ( is_admin() ) {
+        return $more;
+    }
+    return '…';
+}
 add_filter( 'excerpt_more', 'lantern_excerpt_more' );
 
 /**
@@ -199,13 +214,6 @@ function lantern_helpline_tel() {
  */
 function lantern_contact_email() {
     return sanitize_email( (string) get_theme_mod( 'lantern_contact_email', '' ) );
-}
-
-/**
- * BMLT server URL (used as a fallback when shortcodes don't specify).
- */
-function lantern_bmlt_server() {
-    return esc_url( lantern_option( 'bmlt_server', '' ) );
 }
 
 /**

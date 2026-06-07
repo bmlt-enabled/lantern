@@ -1,7 +1,6 @@
 /* Block editor styles — mirror the front-end palette and typography
-   so the writing experience matches what readers will see. */
-
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,30..100,0..1;1,9..144,300..900,30..100,0..1&family=Instrument+Sans:wght@400..700&display=swap");
+   so the writing experience matches what readers will see. The brand
+   fonts are loaded via add_editor_style() in functions.php. */
 
 :root {
     --lantern-paper: #f7f1e6;

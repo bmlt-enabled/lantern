@@ -38,8 +38,7 @@ get_header(); ?>
 </section>
 
 <?php
-$show_submit = (bool) lantern_option( 'show_event_submission', true );
-if ( $show_submit && lantern_has_shortcode( 'mayo_event_form' ) ) : ?>
+if ( lantern_has_shortcode( 'mayo_event_form' ) ) : ?>
 <section class="lantern-section lantern-section--deep">
     <div class="lantern-shell lantern-shell--narrow">
         <header class="lantern-stack" style="margin-bottom: 2rem;">

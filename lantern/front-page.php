@@ -7,6 +7,15 @@
  * @package Lantern
  */
 
+// Honor the Reading setting. WordPress routes the site front page through
+// front-page.php whether it is configured to show a static page or the
+// latest posts — so when "Your latest posts" is selected, hand off to the
+// standard blog index (index.php) instead of the editorial hub.
+if ( 'posts' === get_option( 'show_on_front' ) ) {
+    get_template_part( 'index' );
+    return;
+}
+
 get_header();
 
 $service_body  = lantern_service_body_name();

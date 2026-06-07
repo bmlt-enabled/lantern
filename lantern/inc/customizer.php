@@ -84,23 +84,6 @@ function lantern_customize_register( WP_Customize_Manager $wp_customize ) {
         'type'        => 'email',
     ) );
 
-    /* ===================== BMLT / Plugin connections ===================== */
-    $wp_customize->add_section( 'lantern_bmlt', array(
-        'title'    => __( 'BMLT & plugins', 'lantern' ),
-        'priority' => 30,
-    ) );
-
-    $wp_customize->add_setting( 'lantern_bmlt_server', array(
-        'default'           => '',
-        'sanitize_callback' => 'esc_url_raw',
-    ) );
-    $wp_customize->add_control( 'lantern_bmlt_server', array(
-        'section'     => 'lantern_bmlt',
-        'label'       => __( 'BMLT root server URL', 'lantern' ),
-        'description' => __( 'Example: https://bmlt.example.org/main_server', 'lantern' ),
-        'type'        => 'url',
-    ) );
-
     /* ===================== Page links ===================== */
     // One dropdown-pages picker per navigable slot. Templates resolve URLs
     // through {@see lantern_page_url()} so admins can route each link at any

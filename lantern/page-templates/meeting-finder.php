@@ -45,15 +45,7 @@ get_header(); ?>
             <div class="lantern-notice">
                 <h2><?php esc_html_e( 'No meeting finder plugin is active', 'lantern' ); ?></h2>
                 <p>
-                    <?php esc_html_e( 'Lantern works with either Crumb or Crouton as the BMLT meeting finder — pick whichever your service body prefers. Install and activate one of them, then configure your BMLT server in its settings page.', 'lantern' ); ?>
-                </p>
-                <p class="lantern-flex">
-                    <a class="lantern-btn lantern-btn--ember" href="https://wordpress.org/plugins/crumb/" target="_blank" rel="noopener">
-                        <?php esc_html_e( 'Get Crumb', 'lantern' ); ?>
-                    </a>
-                    <a class="lantern-btn lantern-btn--ghost" href="https://wordpress.org/plugins/crouton/" target="_blank" rel="noopener">
-                        <?php esc_html_e( 'Get Crouton', 'lantern' ); ?>
-                    </a>
+                    <?php esc_html_e( 'Lantern works with a BMLT meeting finder plugin. Install and activate one from your dashboard under Plugins → Add New, then configure your BMLT server in its settings page and the finder will appear here.', 'lantern' ); ?>
                 </p>
             </div>
         <?php endif; ?>

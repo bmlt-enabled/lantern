@@ -48,8 +48,6 @@ Create pages with these slugs and Lantern will discover them automatically:
 | `public`                             | For the Public       | Newcomer / families / professionals / literature   |
 | `members`                            | For Members          | Minutes, subcommittees, events, BMLT-Workflow form |
 | `minutes`                            | Minutes              | BMLT Minutes committee minutes archive             |
-| `professionals`                      | For Professionals    | Curated NA literature for professionals            |
-| `literature`                         | Literature           | Booklets / IPs / Group Readings + e-book retailers |
 | `about`                              | (default)            | About-NA pillar page — linked from hero            |
 
 ## Customization
